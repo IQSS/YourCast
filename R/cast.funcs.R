@@ -850,11 +850,9 @@ ebase <- get("env.base", envir=parent.frame());
 ## ************************************************************************
 ## *************************
 
-  list.covariates <- function(list){
-    if( ncol(list[[1]])<=1 )
-        cov.lst <- lapply(list, function(x){whocovlist <- rownames(x)})
-    else
-      cov.lst <- lapply(list, function(x){whocovlist <- colnames(x)})}
+list.covariates <- function(list) {
+  lapply(list, colnames)
+}
 
 ## ************************************************************************
 ### DESCRIPTION: function that builds covariates from files cov.txt;

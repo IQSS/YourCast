@@ -123,7 +123,7 @@ find.omitted.cov <- function(cov, cov0){
   omissions <- sapply(ind, function(n, cov,cov0){
     covmat  <- sort(cov[[n]])
     covmat0 <- sort(cov0[[n]])
-    dff <- setdiff(covmat, covmat0)
+    dff <- setdiff(covmat0, covmat)
     return(dff)}, cov, cov0)
   return(omissions)
 }
@@ -576,27 +576,6 @@ build.covs <- function(modfrm,lst.ff, stand,verbose=T)
   
      
   }
-### given the list with covariates, whose elements are identified with
-### csid tags (cntry+age); the matrix elements contain the covarites specific
-### to the csid (say, "245045" USA + age=45).  The function select the names
-### of the covaraites that are included in every csid unit, and return that list
-### which has as many elemnts as the list cov
-###
-### AUTHOR: Elena Villalon
-###         IQS, Harvard Univ
-###         evillalon@iq.harvard.edu
-###         1737 Cambridge St
-###         Cambridge MA
-###
-### Modified Sept 27, 2005
-###
-########################################################################
-list.covariates <- function(cov){
-  lst <- sapply(cov, colnames)
- ## names(lst) <-  NULL
- return(lst)
-}
-### 
 ### DESCRIPTION: it takes the list of formulas, lst.ff, and the list of model.frames build
 ###              with function build.model.frame and 
 ###              for every cross sectional unit, it builds the depvar matrix
@@ -1210,9 +1189,9 @@ find.collinear.covs <- function(whoinsampy, whoinsampx, whoutsampx,
 ###        print(paste("Covariate(s)",whocovariates[ri],"eliminated from cs",
 ###                    substr(nmx, 1, cntry.digits)));
       
-      xout <- xout[, -ri]
-      x <- x[,-ri]
-      whocov[[i]] <- whocov[[i]][,-ri]
+      xout <- xout[, -ri, drop = FALSE]
+      x <- x[, -ri, drop = FALSE]
+      whocov[[i]] <- whocov[[i]][, -ri, drop = FALSE]
       whoinsampx[[i]] <- x
       whoutsampx[[i]] <- xout
       

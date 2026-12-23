@@ -91,6 +91,11 @@ impute.csts <- function(y){
 }
 
 
+prediction.variance <- function(Z, V) {
+  # Only the diagonal of Z V Z' is needed.
+  rowSums((Z %*% V) * Z)
+}
+
 prior.variance <- function(ecxc,N=100,graphics=FALSE){
   ebase <- get("env.base", envir=parent.frame())
   env.base <- ebase
@@ -139,8 +144,7 @@ prior.variance <- function(ecxc,N=100,graphics=FALSE){
   }
   rownames(Z) <- Z.rownames
 
-  var.vec <- diag(Z%*%D.pinv%*%t(Z))
-  names(var.vec) <- rownames(Z)
+  var.vec <- prediction.variance(Z, D.pinv)
 
   mu <- Z%*%beta
   

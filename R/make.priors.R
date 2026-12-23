@@ -590,6 +590,8 @@ sample.improper.normal <- function(wmat, theta, n.sample, dim.null=NA,verbose=T)
     print(c(dim,rw,rw1))
     }
     CH.inv <- backsolve(CH, diag(dim))
+    # Restore the original variable order for both draws and their covariance.
+    CH.inv <- CH.inv[order(attr(CH, "pivot")), , drop = FALSE]
     x <- CH.inv %*% c.mat /sqrt(theta)
     covar <- 1/theta * (CH.inv %*% t(CH.inv)) } ## end if2 length(dim.null)
   return(list(x =x, covar=covar,rank=rw))
